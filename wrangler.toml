@@ -8,12 +8,12 @@ workers_dev = false
 [[d1_databases]]
 binding = "DB"
 database_name = "fifa-predict-db"
-database_id = "cddc57d0-9d71-4762-8bf1-16c9d46c9f49"
+database_id = "YOUR_D1_DATABASE_ID"  # 从 Cloudflare Dashboard 获取
 
 # KV 命名空间绑定
 [[kv_namespaces]]
 binding = "CACHE"
-id = "8ff4ee5e661f4df783a5b4c495f7d882"
+id = "YOUR_KV_NAMESPACE_ID"  # 从 Cloudflare Dashboard 获取
 
 # 环境变量
 [vars]

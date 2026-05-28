@@ -20,9 +20,10 @@
 wrangler deploy
 
 # 如果环境变量未配置，请先设置
-echo "tvly-dev-..." | wrangler secret put TAVILY_API_KEY
-echo "5c5d58e2..." | wrangler secret put SERPER_API_KEY
-echo "ak_2tH8zZ8..." | wrangler secret put LONGCAT_API_KEY
+echo "YOUR_TAVILY_API_KEY" | wrangler secret put TAVILY_API_KEY
+echo "YOUR_SERPER_API_KEY" | wrangler secret put SERPER_API_KEY
+echo "YOUR_LONGCAT_API_KEY" | wrangler secret put LONGCAT_API_KEY
+echo "YOUR_FOOTBALL_DATA_API_KEY" | wrangler secret put FOOTBALL_DATA_API_KEY
 ```
 
 ### 2. 配置 Cron Triggers
