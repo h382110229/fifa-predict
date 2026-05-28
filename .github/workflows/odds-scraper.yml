@@ -1,0 +1,50 @@
+name: FIFA Predict - Odds Scraper
+
+on:
+  # 定时触发：每4小时运行一次
+  schedule:
+    - cron: '0 */4 * * *'  # UTC时间，北京时间需要+8
+  
+  # 手动触发
+  workflow_dispatch:
+    inputs:
+      match_id:
+        description: '指定比赛ID（可选）'
+        required: false
+
+jobs:
+  scrape-odds:
+    runs-on: ubuntu-latest
+    
+    steps:
+      # 检出代码
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      # 设置 Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      # 安装依赖
+      - name: Install dependencies
+        run: |
+          pip install selenium webdriver-manager requests
+          sudo apt-get update
+          sudo apt-get install -y chromium-chromedriver
+      
+      # 运行赔率采集脚本
+      - name: Run odds scraper
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+        run: |
+          python src/workers/github_actions_scraper.py
+      
+      # 上传日志
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scraper-logs
+          path: logs/

@@ -1,0 +1,29 @@
+name = "fifa-predict-api"
+main = "src/workers/index.ts"
+compatibility_date = "2024-08-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+
+# D1 数据库绑定
+[[d1_databases]]
+binding = "DB"
+database_name = "fifa-predict-db"
+database_id = "cddc57d0-9d71-4762-8bf1-16c9d46c9f49"
+
+# KV 命名空间绑定
+[[kv_namespaces]]
+binding = "CACHE"
+id = "8ff4ee5e661f4df783a5b4c495f7d882"
+
+# 环境变量
+[vars]
+ENVIRONMENT = "production"
+LONGCAT_API_URL = "https://api.longcat.chat/openai/v1"
+
+# Cron Triggers（每8小时采集赔率）
+[triggers]
+crons = ["0 0,8,16 * * *"]
+
+[[routes]]
+pattern = "api.fifa-predict.hawkren.online"
+custom_domain = true
